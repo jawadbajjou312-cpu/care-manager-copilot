@@ -327,14 +327,27 @@ if role == "Care Manager":
                     if st.button("Generate narrative & outreach", key=f"narrate_{pid}"):
                         with st.spinner("Generating..."):
                             try:
+                                # Skip columns the LLM doesn't need + the columns whose
+                                # values are lists/dicts (top_factors, top_risk_factors_json
+                                # — already passed via 'factors' below).
+                                SKIP_COLS = {"top_factors", "top_risk_factors_json"}
                                 patient_dict = {k: row[k] for k in row.index
-                                                if not k.startswith("outcome_")}
-                                # Convert any non-JSON-serializable values
+                                                if not k.startswith("outcome_")
+                                                and k not in SKIP_COLS}
+                                # Convert any non-JSON-serializable scalar values
                                 for k, v in list(patient_dict.items()):
-                                    if isinstance(v, (pd.Timestamp,)):
-                                        patient_dict[k] = str(v)
-                                    elif pd.isna(v):
+                                    if isinstance(v, (list, dict, tuple)):
+                                        # Defensive — shouldn't happen after SKIP_COLS but be safe
                                         patient_dict[k] = None
+                                    elif isinstance(v, pd.Timestamp):
+                                        patient_dict[k] = str(v)
+                                    else:
+                                        try:
+                                            if pd.isna(v):
+                                                patient_dict[k] = None
+                                        except (TypeError, ValueError):
+                                            # pd.isna can choke on weird types — leave value as-is
+                                            pass
                                 result = cached_narrate(
                                     pid,
                                     json.dumps(patient_dict, default=str),
