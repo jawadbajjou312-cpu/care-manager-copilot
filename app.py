@@ -25,14 +25,18 @@ import pandas as pd
 import streamlit as st
 
 # ---- Path setup --------------------------------------------------------
+# Support both layouts:
+#   - dev:    app.py lives in <project>/app/, core/ and data/ are at <project>/
+#   - deploy: app.py lives at <repo-root>/, core/ and data/ are siblings
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parent
-CORE = PROJECT / "core"
-# Data: support both dev layout (BUILD = ../data/build) and deploy layout
-if (HERE / "data" / "build" / "patients_with_risk.csv").exists():
+if (HERE / "core" / "recommendations.py").exists():
+    # Deploy layout — core/ and data/ are siblings of app.py
+    CORE = HERE / "core"
     BUILD = HERE / "data" / "build"
 else:
-    BUILD = PROJECT / "data" / "build"
+    # Dev layout — go up one level
+    CORE = HERE.parent / "core"
+    BUILD = HERE.parent / "data" / "build"
 sys.path.insert(0, str(CORE))
 
 # ---- Secrets ----------------------------------------------------------
