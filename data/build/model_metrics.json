@@ -1,0 +1,322 @@
+{
+  "n_patients": 771,
+  "features": [
+    "age",
+    "sex_M",
+    "has_diabetes",
+    "has_prediabetes",
+    "has_hypertension",
+    "has_hyperlipidemia",
+    "has_heart_failure",
+    "has_coronary_disease",
+    "has_atrial_fib",
+    "has_stroke",
+    "has_copd",
+    "has_asthma",
+    "has_ckd",
+    "has_esrd",
+    "has_anemia",
+    "has_depression",
+    "has_anxiety",
+    "has_obesity",
+    "has_osteoporosis",
+    "has_osteoarthritis",
+    "has_cancer",
+    "has_dementia",
+    "has_covid_history",
+    "chronic_count",
+    "ip_admits_12mo",
+    "ed_visits_12mo",
+    "ambulatory_12mo",
+    "outpatient_12mo",
+    "wellness_12mo",
+    "urgent_12mo",
+    "days_since_acute",
+    "days_since_pcp",
+    "active_med_count"
+  ],
+  "models": {
+    "admit_90d": {
+      "y_col": "had_admit_90d",
+      "n_pos": 13,
+      "base_rate": 0.0169,
+      "auc_cv_oof": 0.663,
+      "pr_auc_cv_oof": 0.17,
+      "fold_aucs": [
+        0.737,
+        0.786,
+        0.747,
+        0.959,
+        0.817
+      ],
+      "precision_at_10": 0.2,
+      "precision_at_25": 0.2,
+      "precision_at_50": 0.1,
+      "top_features_by_gain": [
+        {
+          "feature": "ip_admits_12mo",
+          "gain": 6586.631363761611,
+          "split": 6
+        },
+        {
+          "feature": "days_since_pcp",
+          "gain": 4162.2359349061735,
+          "split": 7
+        },
+        {
+          "feature": "days_since_acute",
+          "gain": 3768.2120876451954,
+          "split": 13
+        },
+        {
+          "feature": "has_hypertension",
+          "gain": 1759.3499755859375,
+          "split": 1
+        },
+        {
+          "feature": "active_med_count",
+          "gain": 1530.4135328377597,
+          "split": 4
+        },
+        {
+          "feature": "has_hyperlipidemia",
+          "gain": 1469.010009765625,
+          "split": 1
+        },
+        {
+          "feature": "age",
+          "gain": 114.42166220583022,
+          "split": 3
+        },
+        {
+          "feature": "chronic_count",
+          "gain": 46.51669883728027,
+          "split": 2
+        },
+        {
+          "feature": "ed_visits_12mo",
+          "gain": 32.38010025024414,
+          "split": 1
+        },
+        {
+          "feature": "has_cancer",
+          "gain": 11.937520027160645,
+          "split": 2
+        },
+        {
+          "feature": "ambulatory_12mo",
+          "gain": 5.4345598220825195,
+          "split": 1
+        },
+        {
+          "feature": "outpatient_12mo",
+          "gain": 2.789560079574585,
+          "split": 1
+        },
+        {
+          "feature": "has_atrial_fib",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "has_diabetes",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "has_prediabetes",
+          "gain": 0.0,
+          "split": 0
+        }
+      ]
+    },
+    "ed_90d": {
+      "y_col": "had_ed_90d",
+      "n_pos": 18,
+      "base_rate": 0.0233,
+      "auc_cv_oof": 0.683,
+      "pr_auc_cv_oof": 0.058,
+      "fold_aucs": [
+        0.665,
+        0.779,
+        0.49,
+        0.812,
+        0.596
+      ],
+      "precision_at_10": 0.2,
+      "precision_at_25": 0.08,
+      "precision_at_50": 0.06,
+      "top_features_by_gain": [
+        {
+          "feature": "ambulatory_12mo",
+          "gain": 2740.3629760742188,
+          "split": 2
+        },
+        {
+          "feature": "days_since_pcp",
+          "gain": 1982.9190063476562,
+          "split": 4
+        },
+        {
+          "feature": "sex_M",
+          "gain": 1737.300048828125,
+          "split": 1
+        },
+        {
+          "feature": "days_since_acute",
+          "gain": 1701.9380493164062,
+          "split": 2
+        },
+        {
+          "feature": "has_hypertension",
+          "gain": 1360.1749877929688,
+          "split": 2
+        },
+        {
+          "feature": "has_anemia",
+          "gain": 1344.6300048828125,
+          "split": 1
+        },
+        {
+          "feature": "has_obesity",
+          "gain": 270.5510025024414,
+          "split": 2
+        },
+        {
+          "feature": "chronic_count",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "has_cancer",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "has_dementia",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "has_covid_history",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "age",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "ip_admits_12mo",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "has_osteoarthritis",
+          "gain": 0.0,
+          "split": 0
+        },
+        {
+          "feature": "outpatient_12mo",
+          "gain": 0.0,
+          "split": 0
+        }
+      ]
+    },
+    "any_acute_90d": {
+      "y_col": "had_any_acute_90d",
+      "n_pos": 30,
+      "base_rate": 0.0389,
+      "auc_cv_oof": 0.75,
+      "pr_auc_cv_oof": 0.19,
+      "fold_aucs": [
+        0.762,
+        0.864,
+        0.712,
+        0.603,
+        0.849
+      ],
+      "precision_at_10": 0.4,
+      "precision_at_25": 0.16,
+      "precision_at_50": 0.14,
+      "top_features_by_gain": [
+        {
+          "feature": "days_since_pcp",
+          "gain": 2682.081708908081,
+          "split": 21
+        },
+        {
+          "feature": "days_since_acute",
+          "gain": 1898.5019931793213,
+          "split": 19
+        },
+        {
+          "feature": "ambulatory_12mo",
+          "gain": 1362.290916442871,
+          "split": 7
+        },
+        {
+          "feature": "age",
+          "gain": 1196.6693992614746,
+          "split": 12
+        },
+        {
+          "feature": "has_hypertension",
+          "gain": 1024.7178211212158,
+          "split": 4
+        },
+        {
+          "feature": "active_med_count",
+          "gain": 907.343297958374,
+          "split": 8
+        },
+        {
+          "feature": "ip_admits_12mo",
+          "gain": 532.781144618988,
+          "split": 6
+        },
+        {
+          "feature": "chronic_count",
+          "gain": 338.6716995239258,
+          "split": 5
+        },
+        {
+          "feature": "has_ckd",
+          "gain": 217.43699645996094,
+          "split": 1
+        },
+        {
+          "feature": "ed_visits_12mo",
+          "gain": 195.8300018310547,
+          "split": 1
+        },
+        {
+          "feature": "has_hyperlipidemia",
+          "gain": 175.1801986694336,
+          "split": 2
+        },
+        {
+          "feature": "has_diabetes",
+          "gain": 122.28399658203125,
+          "split": 1
+        },
+        {
+          "feature": "sex_M",
+          "gain": 96.44950103759766,
+          "split": 2
+        },
+        {
+          "feature": "outpatient_12mo",
+          "gain": 89.50829887390137,
+          "split": 3
+        },
+        {
+          "feature": "has_obesity",
+          "gain": 84.8131971359253,
+          "split": 2
+        }
+      ]
+    }
+  }
+}
